@@ -1,0 +1,13 @@
+experiment_id: b1b_logit_hidden_kd
+description: b1b logit hidden kd
+group: B
+mode: distillation_validation
+role: student
+parent: b0_lr1000_v1_reduced
+teacher: t0_hr250_v4_full
+trainable_scope: residual_adapter
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+  hidden_kd: 1.0
+components: {}

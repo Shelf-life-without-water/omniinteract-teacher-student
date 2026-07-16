@@ -1,0 +1,15 @@
+# Shared adapter-training defaults. Both train and dev manifests must be external
+# and disjoint from the complete OmniInteract-250 benchmark.
+epochs_pilot: 3
+epochs_full: 5
+learning_rate: 0.0002
+weight_decay: 0.01
+warmup_ratio: 0.05
+bottleneck_dim: 256
+gradient_clip_norm: 1.0
+microbatch_size: 1
+gradient_accumulation_steps: 32
+mixed_precision: bf16
+early_stopping_patience: 2
+selection_metric: validation.total
+seed: 42

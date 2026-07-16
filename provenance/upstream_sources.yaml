@@ -1,0 +1,92 @@
+# Branch names are resolved to immutable commit SHAs by download_repos.sh.
+# The resulting provenance/upstream_repos.resolved.json must be archived with results.
+repositories:
+  minicpmo_demo:
+    url: https://github.com/OpenBMB/MiniCPM-o-Demo.git
+    revision: main
+  minicpmo_family:
+    url: https://github.com/OpenBMB/MiniCPM-o.git
+    revision: main
+    optional: true
+  omniinteract:
+    url: https://github.com/Lucky-Lance/OmniInteract.git
+    revision: main
+  full_duplex_bench:
+    url: https://github.com/DanielLin94144/Full-Duplex-Bench.git
+    revision: main
+  humdial_fdbench:
+    url: https://github.com/ASLP-lab/HumDial-FDBench.git
+    revision: main
+  dave:
+    url: https://github.com/gorjanradevski/dave.git
+    revision: main
+  daily_omni:
+    url: https://github.com/Lliar-liar/Daily-Omni.git
+    revision: main
+  futureomni:
+    url: https://github.com/OpenMOSS/FutureOmni.git
+    revision: main
+    optional: true
+  relays2s:
+    url: https://github.com/mailong25/relays2s.git
+    revision: main
+    optional: true
+  vllm_omni_pr3907:
+    url: https://github.com/vllm-project/vllm-omni.git
+    revision: refs/pull/3907/head
+    optional: true
+models:
+  minicpmo_45:
+    repo_id: openbmb/MiniCPM-o-4_5
+    revision: main
+  qwen25_omni_gptq_int4:
+    repo_id: Qwen/Qwen2.5-Omni-7B-GPTQ-Int4
+    revision: main
+  qwen3_asr_1_7b:
+    repo_id: Qwen/Qwen3-ASR-1.7B
+    revision: main
+  qwen3_forced_aligner_0_6b:
+    repo_id: Qwen/Qwen3-ForcedAligner-0.6B
+    revision: main
+datasets:
+  omniinteract:
+    repo_id: lucky-lance/OmniInteract
+    revision: e195f75
+  jointavbench:
+    repo_id: WayneZENG/JointAVBench
+    revision: main
+  jointavbench_audited:
+    repo_id: roverx12345/jointavbench
+    revision: main
+    optional: true
+  humdial_fdbench:
+    repo_id: ASLP-lab/HumDial-FDBench
+    revision: main
+  instructs2s_eval:
+    repo_id: ICTNLP/InstructS2S-Eval
+    revision: main
+  instructs2s_200k:
+    repo_id: ICTNLP/InstructS2S-200K
+    revision: main
+    optional_large: true
+  relays2s:
+    repo_id: mailong225/speech_to_speech
+    revision: main
+    optional_large: true
+  omnivideo_100k:
+    repo_id: MiG-NJU/OmniVideo-100K
+    revision: main
+    optional_large: true
+  futureomni_off:
+    repo_id: OpenMOSS-Team/FutureOmni
+    revision: main
+  dave:
+    repo_id: gorjanradevski/dave
+    revision: main
+  videofdb:
+    repo_id: nvidia/video-full-duplex-benchmark
+    revision: main
+    gated: true
+  daily_omni:
+    repo_id: liarliar/Daily-Omni
+    revision: main

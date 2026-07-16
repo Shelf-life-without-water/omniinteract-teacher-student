@@ -1,0 +1,14 @@
+experiment_id: t0_hr250_v4_full_a_only
+description: High-resolution causal teacher with audio only; identical clock and generation settings to T0 AV.
+group: C
+mode: inference
+role: teacher
+parent: t0_hr250_v4_full
+stream:
+  audio_packet_ms: 250
+  decision_interval_ms: 250
+  video_fps: 4.0
+  full_visual_tokens: true
+  visual_token_budget: null
+  modality: a_only
+components: {}

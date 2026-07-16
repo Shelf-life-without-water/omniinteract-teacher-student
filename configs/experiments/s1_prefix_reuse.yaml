@@ -1,0 +1,10 @@
+experiment_id: s1_prefix_reuse
+description: s1 prefix reuse
+group: A
+mode: inference
+components:
+  s1_prefix_reuse:
+    enabled: true
+    cache_audio_preprocess: true
+    cache_video_preprocess: true
+    audit_committed_kv: true

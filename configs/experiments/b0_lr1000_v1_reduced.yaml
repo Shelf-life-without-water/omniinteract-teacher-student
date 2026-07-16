@@ -1,0 +1,16 @@
+experiment_id: b0_lr1000_v1_reduced
+description: b0 lr1000 v1 reduced
+group: B
+mode: inference
+role: student
+stream:
+  audio_packet_ms: 1000
+  decision_interval_ms: 1000
+  video_fps: 1.0
+  full_visual_tokens: false
+  visual_token_budget: 8
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 8
+    method: uniform_merge

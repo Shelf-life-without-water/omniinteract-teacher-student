@@ -1,0 +1,5 @@
+-r requirements-infer.txt
+peft>=0.15,<1
+tensorboard>=2.18,<3
+scipy>=1.14,<2
+pandas>=2.2,<3

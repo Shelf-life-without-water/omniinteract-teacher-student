@@ -1,0 +1,21 @@
+experiment_id: c7_fast_only
+description: Fast path baseline: 1 s audio packets, 1 fps video and fixed K=8 visual tokens.
+group: D
+mode: inference
+stream:
+  audio_packet_ms: 1000
+  decision_interval_ms: 1000
+  video_fps: 1.0
+  full_visual_tokens: false
+  visual_token_budget: 8
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 8
+    method: uniform_merge
+  c7_parallel:
+    enabled: true
+    variant: fast_only
+    fast_window_s: 1
+    slow_window_s: 8
+    handoff_slots: 4

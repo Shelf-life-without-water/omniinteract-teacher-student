@@ -1,0 +1,12 @@
+experiment_id: c3_fixedk_k16
+description: c3 fixedk k16
+group: A
+mode: inference
+stream:
+  visual_token_budget: 16
+  full_visual_tokens: false
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 16
+    method: uniform_merge

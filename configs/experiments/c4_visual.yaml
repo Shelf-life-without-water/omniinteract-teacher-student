@@ -1,0 +1,10 @@
+experiment_id: c4_visual
+description: c4 visual
+group: A
+mode: inference
+components:
+  c4_feature_reuse:
+    enabled: true
+    gate: visual
+    visual_similarity_threshold: 0.985
+    max_consecutive_reuse: 3

@@ -1,0 +1,50 @@
+
+!.env.example
+!examples/*.jsonl
+!manifests/README.md
+# Editors and operating systems
+# Experiment outputs
+# Local configuration
+# Models, datasets, caches, and checkpoints
+# Python and local tooling
+# Secrets and credentials
+*.bin
+*.egg-info/
+*.index.json
+*.key
+*.mp4
+*.pcm
+*.pem
+*.pt
+*.pth
+*.py[cod]
+*.safetensors
+*.so
+*.wav
+.DS_Store
+.env
+.env.*
+.idea/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+__pycache__/
+artifacts/
+cache/
+checkpoints/
+configs/paths.local.yaml
+credentials.json
+datasets/
+fd_omni/
+logs/
+manifests/*.jsonl
+manifests/*.sha256
+models/
+outputs/
+provenance/*.resolved.json
+repos/
+runs/
+venv/
+wandb/

@@ -1,0 +1,16 @@
+experiment_id: b0_lr500_v1_reduced
+description: Intermediate packetization student for C1 composition diagnostics; 500 ms audio, global 1 fps video and K=8 visual tokens.
+group: B
+mode: inference
+role: student
+stream:
+  audio_packet_ms: 500
+  decision_interval_ms: 500
+  video_fps: 1.0
+  full_visual_tokens: false
+  visual_token_budget: 8
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 8
+    method: uniform_merge

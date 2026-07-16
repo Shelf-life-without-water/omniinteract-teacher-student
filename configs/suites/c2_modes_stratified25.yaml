@@ -1,0 +1,10 @@
+suite_id: c2_modes_stratified25
+protocol: configs/protocol.yaml
+paths: configs/paths.local.yaml
+experiments:
+  - configs/experiments/t0_hr250_v4_full.yaml
+  - configs/experiments/t0_hr250_v4_full_a_only.yaml
+  - configs/experiments/t0_hr250_v4_full_v_only.yaml
+  - configs/experiments/b0_lr1000_v1_reduced.yaml
+  - configs/experiments/b0_lr1000_v1_reduced_a_only.yaml
+  - configs/experiments/b0_lr1000_v1_reduced_v_only.yaml

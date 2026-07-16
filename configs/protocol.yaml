@@ -1,0 +1,97 @@
+protocol_version: 1.2.0
+benchmark:
+  name: OmniInteract
+  expected_total: 250
+  primary_manifest_key: omniinteract_stratified25
+  formal_test_manifest_key: omniinteract_all250
+  selection_policy: stratified_sha256_without_replacement
+  selection_count: 25
+  subset_order: [1q1a, 1q1a_math, 1qna]
+  subset_quotas: {1q1a: 15, 1q1a_math: 6, 1qna: 4}
+  selection_seed: 42
+  id_order: natural_numeric_after_selection
+  require_manifest_sha256: true
+reproducibility:
+  seed: 42
+  python_hash_seed: 42
+  deterministic_algorithms: false
+  cudnn_benchmark: false
+  cudnn_deterministic: true
+  allow_tf32: false
+  record_git_state: true
+  record_environment: true
+  record_gpu_clock: true
+  fail_on_dirty_upstream: false
+runtime:
+  backend: minicpmo
+  device: cuda:0
+  dtype: bfloat16
+  attn_implementation: sdpa
+  compile: false
+  system_prompt: Streaming Omni Conversation.
+  ref_audio: null
+  max_frame_edge: 640
+  max_slice_nums: 1
+  sliding_window:
+    mode: basic
+    high_tokens: 7000
+    low_tokens: 5000
+  generation:
+    # Freeze physical-time budgets rather than raw per-call counts. The backend
+    # converts these values for each packetization, so 250 ms and 1 s variants
+    # receive the same startup protection and token capacity per wall-clock second.
+    decode_mode: greedy
+    temperature: 0.7
+    top_k: 20
+    top_p: 0.8
+    text_repetition_penalty: 1.05
+    text_repetition_window_size: 512
+    listen_prob_scale: 1.0
+    listen_top_k: null
+    length_penalty: 1.1
+    force_listen_duration_ms: 3000
+    max_speak_tokens_per_second: 20
+  warmup:
+    enabled: true
+    synthetic_steps: 2
+  timing:
+    cuda_synchronize: true
+    clock: perf_counter_ns
+    exclude_model_load: true
+    exclude_media_decode: false
+  capture:
+    logits: topk
+    logits_topk: 256
+    hidden_states: decision_boundary
+    save_full_activations: false
+    save_dtype: float32
+  fail_fast:
+    unsupported_chunk: true
+    missing_hook: true
+    noncausal_frame: true
+stream:
+  input_audio_sample_rate: 16000
+  output_audio_sample_rate: 24000
+  decision_interval_ms: 1000
+  audio_packet_ms: 1000
+  video_fps: 1.0
+  visual_token_budget: null
+  full_visual_tokens: true
+  strict_causal: true
+  frame_sampling: bin_center_before_boundary
+  pad_final_audio_chunk: true
+  modality: av
+metrics:
+  latency_quantiles: [0.5, 0.9, 0.95, 0.99]
+  report_per_sample: true
+  report_bootstrap_ci: true
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260716
+  action_divergence: true
+  partition_alignment_tolerance_ms: 1
+safety:
+  forbid_eval_training_overlap: true
+  unsafe_allow_overlap: false
+  require_separate_train_manifest: true
+  forbid_any_omniinteract_training: true
+  formal_test_count: 250

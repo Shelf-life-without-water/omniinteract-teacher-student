@@ -1,0 +1,21 @@
+experiment_id: c6_cont_kd
+description: c6 cont kd
+group: C
+mode: distillation_validation
+parent: b1a_logit_kd
+teacher: t0_hr250_v4_full
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+  continuation: 1.0
+components:
+  c6_continuation:
+    enabled: true
+    num_slots: 4
+    teacher_supervision: true
+    unfinished_mask_required: true
+    slot_names:
+    - GOAL
+    - REMAINING
+    - RETURN
+    - CONSTRAINT

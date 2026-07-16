@@ -1,0 +1,209 @@
+[F] .env.example
+[D] .github
+  [D] workflows
+    [F] ci.yml
+[F] .gitignore
+[F] CITATION.cff
+[F] FILE_MANIFEST.sha256
+[F] LICENSE
+[F] Makefile
+[F] NOTICE
+[F] QA_REPORT.md
+[F] README.md
+[F] RELEASE_NOTES.md
+[F] RUN_MODULES_PUBLIC_REPRO.txt
+[F] TREE.txt
+[F] VERSION
+[D] configs
+  [D] experiments
+    [F] b0_lr1000_v1_reduced.yaml
+    [F] b0_lr1000_v1_reduced_a_only.yaml
+    [F] b0_lr1000_v1_reduced_v_only.yaml
+    [F] b0_lr500_v1_reduced.yaml
+    [F] b1a_logit_kd.yaml
+    [F] b1b_logit_hidden_kd.yaml
+    [F] baseline.yaml
+    [F] c1_innovation.yaml
+    [F] c1_partition.yaml
+    [F] c1_partition_full.yaml
+    [F] c1_state.yaml
+    [F] c2_balanced_av_full.yaml
+    [F] c2_cross.yaml
+    [F] c2_prototype.yaml
+    [F] c2_uncertainty.yaml
+    [F] c3_fixedk_k16.yaml
+    [F] c3_fixedk_k2.yaml
+    [F] c3_fixedk_k4.yaml
+    [F] c3_fixedk_k8.yaml
+    [F] c4_av.yaml
+    [F] c4_visual.yaml
+    [F] c5_plan_kd.yaml
+    [F] c5_slot_control.yaml
+    [F] c6_cont_kd.yaml
+    [F] c6_slot_control.yaml
+    [F] c7_fast_only.yaml
+    [F] c7_parallel.yaml
+    [F] c7_slow_only.yaml
+    [F] s1_prefix_reuse.yaml
+    [F] s2_state_switch.yaml
+    [F] t0_hr250_v4_full.yaml
+    [F] t0_hr250_v4_full_a_only.yaml
+    [F] t0_hr250_v4_full_v_only.yaml
+  [F] paths.example.yaml
+  [F] protocol.yaml
+  [D] suites
+    [F] c2_modes_stratified25.yaml
+    [F] primary_stratified25.yaml
+    [F] smoke_mock.yaml
+  [D] training
+    [F] component_data.yaml
+    [F] default_adapter.yaml
+[D] docs
+  [F] DATASETS.md
+  [F] EXPERIMENT_MATRIX.md
+  [F] MiniCPM-o_Teacher_Student_Technical_Report_v0.2.docx
+  [F] QUICKSTART_ZH.md
+  [F] RELEASE_CHECKLIST.md
+  [F] RESULT_SCHEMA.md
+  [F] SCIENTIFIC_PROTOCOL.md
+  [F] SOURCES.md
+  [F] TRAINING_AND_CACHES.md
+  [F] TRAINING_DATASETS.md
+  [F] TWO_STAGE_TRAINING.md
+  [F] UPSTREAM_COMPATIBILITY.md
+[D] download
+  [F] common.sh
+  [F] download_all.sh
+  [F] download_datasets.sh
+  [F] download_models.sh
+  [F] download_repos.sh
+  [F] download_training_datasets.sh
+  [F] verify_downloads.sh
+  [F] verify_training_datasets.sh
+[D] environment
+  [F] Dockerfile.eval
+  [F] Dockerfile.infer
+  [F] create_envs.sh
+  [F] minicpmo-infer.yml
+  [F] minicpmo-train.yml
+  [F] omniinteract-eval.yml
+  [F] requirements-eval.txt
+  [F] requirements-infer.txt
+  [F] requirements-train.txt
+  [F] setup_system.sh
+  [F] verify_env.py
+  [F] verify_envs.sh
+[D] examples
+  [F] disjoint_train_manifest.example.jsonl
+[D] manifests
+  [F] README.md
+[D] provenance
+  [F] upstream_sources.yaml
+[F] pyproject.toml
+[D] scripts
+  [F] build_stratified25_manifest.sh
+  [F] calibrate_s2.sh
+  [F] check_training_data.sh
+  [F] collect_family_caches.sh
+  [F] collect_training_caches.sh
+  [F] common.sh
+  [F] configure_prefix.sh
+  [F] evaluate_all.sh
+  [F] evaluate_all_full250.sh
+  [F] evaluate_one.sh
+  [F] import_c6_annotations.sh
+  [F] preflight.sh
+  [F] prepare_c6_annotations.sh
+  [F] prepare_component_training_manifests.sh
+  [F] prepare_external_training_pool.sh
+  [F] run_all_validation.sh
+  [F] run_c2_modes.sh
+  [F] run_four_gpu_full.sh
+  [F] run_four_gpu_pilot.sh
+  [F] run_full_family.sh
+  [F] run_one.sh
+  [F] run_one_full250.sh
+  [F] run_pilot_family.sh
+  [F] run_stage_a.sh
+  [F] run_stage_b.sh
+  [F] run_stage_c_probes.sh
+  [F] run_stage_c_training.sh
+  [F] run_stage_d.sh
+  [F] train_validation_adapter.sh
+[D] src
+  [D] minicpmo_validation
+    [F] __init__.py
+    [F] annotation.py
+    [D] backends
+      [F] __init__.py
+      [F] base.py
+      [F] minicpmo.py
+      [F] mock.py
+    [F] cli.py
+    [D] components
+      [F] __init__.py
+      [F] c1_partition.py
+      [F] c2_balanced_av.py
+      [F] c3_fixed_k.py
+      [F] c4_feature_reuse.py
+      [F] c5_plan.py
+      [F] c6_continuation.py
+      [F] c7_parallel.py
+      [F] manager.py
+      [F] residual_adapter.py
+      [F] s1_prefix_reuse.py
+      [F] s2_state_switch.py
+    [F] config.py
+    [D] distill
+      [F] __init__.py
+      [F] cache.py
+      [F] calibration.py
+      [F] losses.py
+      [F] model_weights.py
+      [F] overlap.py
+      [F] probes.py
+      [F] trainer.py
+    [D] eval
+      [F] __init__.py
+      [F] bootstrap.py
+      [F] local.py
+      [F] official.py
+    [D] hooks
+      [F] activation_capture.py
+      [F] module_resolver.py
+      [F] timing.py
+    [F] jsonl.py
+    [F] manifest.py
+    [F] media.py
+    [F] reproducibility.py
+    [D] runner
+      [F] __init__.py
+      [F] experiment.py
+      [F] output_writer.py
+      [F] parallel.py
+    [F] schemas.py
+[D] tests
+  [F] conftest.py
+  [F] test_components.py
+  [F] test_config.py
+  [F] test_manifest.py
+  [F] test_overlap_and_losses.py
+  [F] test_portability.py
+  [F] test_runner_mock.py
+  [F] test_training_data_tools.py
+  [F] test_two_stage_training.py
+[D] tools
+  [F] build_component_manifests.py
+  [F] check_no_private_paths.py
+  [F] export_c6_annotation_prompts.py
+  [F] hash_tree.py
+  [F] import_c6_annotations.py
+  [F] inspect_upstream.py
+  [F] merge_cache_shards.py
+  [F] merge_training_manifests.py
+  [F] preflight.py
+  [F] prepare_training_manifest.py
+  [F] result_table.py
+  [F] select_family_winner.py
+  [F] shard_manifest.py
+  [F] training_data_inventory.py

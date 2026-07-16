@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends git git-lfs ffmpeg libsndfile1 ca-certificates && \
+    rm -rf /var/lib/apt/lists/* && git lfs install --system
+WORKDIR /workspace/code
+COPY environment/requirements-eval.txt /tmp/requirements.txt
+RUN python -m pip install -r /tmp/requirements.txt
+COPY . /workspace/code
+RUN python -m pip install -e .
+ENTRYPOINT ["python", "-m", "minicpmo_validation.cli"]

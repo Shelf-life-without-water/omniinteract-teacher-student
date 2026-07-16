@@ -1,0 +1,22 @@
+experiment_id: c7_slow_only
+description: Slow quality path baseline: 1 s decision clock, 4 fps video, full visual tokens and a larger KV window.
+group: D
+mode: inference
+stream:
+  audio_packet_ms: 1000
+  decision_interval_ms: 1000
+  video_fps: 4.0
+  full_visual_tokens: true
+  visual_token_budget: null
+runtime:
+  sliding_window:
+    mode: basic
+    high_tokens: 14000
+    low_tokens: 12000
+components:
+  c7_parallel:
+    enabled: true
+    variant: slow_only
+    fast_window_s: 1
+    slow_window_s: 8
+    handoff_slots: 4

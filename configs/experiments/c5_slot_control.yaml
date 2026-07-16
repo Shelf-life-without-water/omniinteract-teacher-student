@@ -1,0 +1,18 @@
+experiment_id: c5_slot_control
+description: c5 slot control
+group: C
+mode: adapter_validation
+parent: b1a_logit_kd
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+components:
+  c5_plan:
+    enabled: true
+    num_slots: 4
+    teacher_supervision: false
+    slot_names:
+    - GOAL
+    - CURRENT_STEP
+    - REMAINING_STEP
+    - RETURN_POINT

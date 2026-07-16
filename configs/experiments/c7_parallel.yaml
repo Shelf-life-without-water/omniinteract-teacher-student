@@ -1,0 +1,17 @@
+experiment_id: c7_parallel
+# This configuration is metadata for the orchestration result. The two executable
+# paths are c7_fast_only.yaml and c7_slow_only.yaml.
+description: Two-process fast/slow concurrency baseline; no trained handoff or speculative acceptance is claimed.
+group: D
+mode: parallel_inference
+components:
+  c7_parallel:
+    enabled: true
+    variant: parallel
+    execution: two_process
+    fast_experiment: c7_fast_only
+    slow_experiment: c7_slow_only
+    fast_device: cuda:0
+    slow_device: cuda:1
+    handoff_slots: 0
+    expose_fast_audio: true

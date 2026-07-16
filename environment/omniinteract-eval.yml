@@ -1,0 +1,11 @@
+name: omniinteract-eval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip>=24
+  - ffmpeg>=7
+  - git>=2.45
+  - git-lfs>=3.5
+  - pip:
+      - -r requirements-eval.txt

@@ -1,0 +1,13 @@
+name: minicpmo-train
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip>=24
+  - ffmpeg>=7
+  - git>=2.45
+  - git-lfs>=3.5
+  - cmake>=3.29
+  - ninja>=1.12
+  - pip:
+      - -r requirements-train.txt

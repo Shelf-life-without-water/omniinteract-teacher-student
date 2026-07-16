@@ -1,0 +1,12 @@
+experiment_id: s2_state_switch
+description: s2 state switch
+group: A
+mode: inference
+components:
+  s2_state_switch:
+    enabled: true
+    vector_path: ${ARTIFACTS}/s2/perception_vector.safetensors
+    layer: llm.model.layers.-1
+    scale: 1.0
+    steps_after_interrupt: 2
+    require_calibration: true

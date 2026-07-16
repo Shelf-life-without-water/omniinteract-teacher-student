@@ -1,0 +1,13 @@
+MiniCPM-o AV Teacher–Student Validation Suite
+
+This repository contains original experiment orchestration, instrumentation,
+component implementations, and evaluation adapters. It does not redistribute
+MiniCPM-o model weights or third-party datasets.
+
+The runtime adapter follows the public API exposed by OpenBMB/MiniCPM-o-Demo.
+The benchmark adapter follows the public data and evaluation layout of
+Lucky-Lance/OmniInteract. Downloaded third-party repositories, models, and
+datasets remain subject to their own licenses and access terms.
+
+Source titles and upstream links are recorded in docs/SOURCES.md and in the
+resolved provenance files produced by download/download_all.sh.

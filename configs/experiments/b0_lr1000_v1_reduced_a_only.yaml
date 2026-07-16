@@ -1,0 +1,18 @@
+experiment_id: b0_lr1000_v1_reduced_a_only
+description: Low-resolution fixed-K student input with audio only; clock and K match B0 AV.
+group: C
+mode: inference
+role: student
+parent: b0_lr1000_v1_reduced
+stream:
+  audio_packet_ms: 1000
+  decision_interval_ms: 1000
+  video_fps: 1.0
+  full_visual_tokens: false
+  visual_token_budget: 8
+  modality: a_only
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 8
+    method: uniform_merge

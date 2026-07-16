@@ -1,0 +1,40 @@
+# Generated paths.local.yaml may override any field. All paths are portable.
+workspace: ${FD_ROOT}/fd_omni
+model_candidates:
+  - ${FD_ROOT}/fd_omni/models/openbmb/MiniCPM-o-4_5
+  - ${FD_ROOT}/fd_omni/models/MiniCPM-o-4_5
+  - ${FD_ROOT}/fd_omni/modelscope_cache/models/OpenBMB--MiniCPM-o-4_5/snapshots/master
+  - ${FD_ROOT}/fd_omni/modelscope_cache/models/OpenBMB--MiniCPM-o-4_5
+aux_models:
+  qwen25_omni_gptq_int4: ${FD_ROOT}/fd_omni/models/Qwen/Qwen2.5-Omni-7B-GPTQ-Int4
+  qwen3_asr_1_7b: ${FD_ROOT}/fd_omni/models/Qwen/Qwen3-ASR-1.7B
+  qwen3_forced_aligner_0_6b: ${FD_ROOT}/fd_omni/models/Qwen/Qwen3-ForcedAligner-0.6B
+repos:
+  minicpmo_demo: ${FD_ROOT}/fd_omni/repos/MiniCPM-o-Demo
+  omniinteract: ${FD_ROOT}/fd_omni/repos/OmniInteract
+  full_duplex_bench: ${FD_ROOT}/fd_omni/repos/Full-Duplex-Bench
+  humdial_fdbench: ${FD_ROOT}/fd_omni/repos/HumDial-FDBench
+  dave: ${FD_ROOT}/fd_omni/repos/DAVE
+  daily_omni: ${FD_ROOT}/fd_omni/repos/Daily-Omni
+datasets:
+  omniinteract: ${FD_ROOT}/fd_omni/datasets/OmniInteract
+  jointavbench: ${FD_ROOT}/fd_omni/datasets/JointAVBench
+  full_duplex_bench_v1_v15: ${FD_ROOT}/fd_omni/datasets/Full-Duplex-Bench/v1_v1.5
+  full_duplex_bench_v3: ${FD_ROOT}/fd_omni/datasets/Full-Duplex-Bench/v3.0/fdb_v3_data_released
+  humdial_fdbench: ${FD_ROOT}/fd_omni/datasets/HumDial-FDBench
+  instructs2s_eval: ${FD_ROOT}/fd_omni/datasets/InstructS2S-Eval
+  instructs2s_200k: ${FD_ROOT}/fd_omni/datasets/InstructS2S-200K
+  relays2s: ${FD_ROOT}/fd_omni/datasets/RelayS2S
+  omnivideo_100k: ${FD_ROOT}/fd_omni/datasets/OmniVideo-100K
+  futureomni_off: ${FD_ROOT}/fd_omni/datasets/FutureOmni-OFF
+  omnits_open_pool: ${FD_ROOT}/fd_omni/datasets/OmniTS-Open
+  dave: ${FD_ROOT}/fd_omni/datasets/DAVE
+  videofdb: ${FD_ROOT}/fd_omni/datasets/VideoFDB
+  daily_omni: ${FD_ROOT}/fd_omni/datasets/Daily-Omni
+manifests:
+  omniinteract_stratified25: ${FD_ROOT}/fd_omni/manifests/omniinteract_stratified25.jsonl
+  omniinteract_all250: ${FD_ROOT}/fd_omni/manifests/omniinteract_all250.jsonl
+  kd_train: ${FD_ROOT}/fd_omni/manifests/external_train_master.jsonl
+outputs: ${FD_ROOT}/fd_omni/outputs/component_validation_v1
+artifacts: ${FD_ROOT}/fd_omni/artifacts/component_validation_v1
+cache: ${FD_ROOT}/fd_omni/cache/component_validation_v1

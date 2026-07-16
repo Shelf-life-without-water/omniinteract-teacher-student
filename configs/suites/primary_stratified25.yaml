@@ -1,0 +1,31 @@
+suite_id: primary_stratified25
+protocol: configs/protocol.yaml
+paths: configs/paths.local.yaml
+experiments:
+  - configs/experiments/baseline.yaml
+  - configs/experiments/c4_visual.yaml
+  - configs/experiments/c4_av.yaml
+  - configs/experiments/c3_fixedk_k2.yaml
+  - configs/experiments/c3_fixedk_k4.yaml
+  - configs/experiments/c3_fixedk_k8.yaml
+  - configs/experiments/c3_fixedk_k16.yaml
+  - configs/experiments/s1_prefix_reuse.yaml
+  - configs/experiments/s2_state_switch.yaml
+  - configs/experiments/t0_hr250_v4_full.yaml
+  - configs/experiments/b0_lr500_v1_reduced.yaml
+  - configs/experiments/b0_lr1000_v1_reduced.yaml
+  - configs/experiments/t0_hr250_v4_full_a_only.yaml
+  - configs/experiments/t0_hr250_v4_full_v_only.yaml
+  - configs/experiments/b0_lr1000_v1_reduced_a_only.yaml
+  - configs/experiments/b0_lr1000_v1_reduced_v_only.yaml
+  - configs/experiments/b1a_logit_kd.yaml
+  - configs/experiments/b1b_logit_hidden_kd.yaml
+  - configs/experiments/c1_partition_full.yaml
+  - configs/experiments/c2_balanced_av_full.yaml
+  - configs/experiments/c5_slot_control.yaml
+  - configs/experiments/c5_plan_kd.yaml
+  - configs/experiments/c6_slot_control.yaml
+  - configs/experiments/c6_cont_kd.yaml
+  - configs/experiments/c7_fast_only.yaml
+  - configs/experiments/c7_slow_only.yaml
+  - configs/experiments/c7_parallel.yaml

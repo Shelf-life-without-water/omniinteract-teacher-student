@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "MiniCPM-o AV Teacher–Student Validation Suite"
+message: "Please cite this software and the upstream model/benchmark papers listed in docs/SOURCES.md."
+type: software
+version: 1.2.0
+date-released: 2026-07-16
+license: Apache-2.0
+authors:
+  - family-names: "Anonymous"
+    given-names: "Reproducibility Authors"
+repository-code: "https://github.com/REPLACE_ME/minicpmo-av-validation"

@@ -1,0 +1,17 @@
+experiment_id: c2_uncertainty
+description: c2 uncertainty
+group: C
+mode: distillation_validation
+parent: b1a_logit_kd
+teacher: t0_hr250_v4_full
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+components:
+  c2_balanced_av:
+    enabled: true
+    cross: false
+    prototype: false
+    uncertainty: true
+    beta_min: 0.05
+    beta_max: 0.95

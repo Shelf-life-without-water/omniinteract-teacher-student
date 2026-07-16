@@ -1,0 +1,17 @@
+experiment_id: c2_prototype
+description: c2 prototype
+group: C
+mode: distillation_validation
+parent: b1a_logit_kd
+teacher: t0_hr250_v4_full
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+  prototype: 0.5
+components:
+  c2_balanced_av:
+    enabled: true
+    cross: false
+    prototype: true
+    uncertainty: false
+    prototype_momentum: 0.95

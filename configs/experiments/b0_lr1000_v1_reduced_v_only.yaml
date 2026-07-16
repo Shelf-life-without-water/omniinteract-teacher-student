@@ -1,0 +1,18 @@
+experiment_id: b0_lr1000_v1_reduced_v_only
+description: Low-resolution fixed-K student input with vision only; audio positions are preserved as zero-valued packets.
+group: C
+mode: inference
+role: student
+parent: b0_lr1000_v1_reduced
+stream:
+  audio_packet_ms: 1000
+  decision_interval_ms: 1000
+  video_fps: 1.0
+  full_visual_tokens: false
+  visual_token_budget: 8
+  modality: v_only
+components:
+  c3_fixed_k:
+    enabled: true
+    k: 8
+    method: uniform_merge

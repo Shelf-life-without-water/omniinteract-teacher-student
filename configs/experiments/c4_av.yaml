@@ -1,0 +1,11 @@
+experiment_id: c4_av
+description: c4 av
+group: A
+mode: inference
+components:
+  c4_feature_reuse:
+    enabled: true
+    gate: av
+    visual_similarity_threshold: 0.985
+    audio_change_threshold: 0.08
+    max_consecutive_reuse: 3

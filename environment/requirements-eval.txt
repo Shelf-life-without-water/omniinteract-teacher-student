@@ -1,0 +1,14 @@
+setuptools<81
+# Isolated because qwen-asr and the official evaluation stack may require a
+# newer transformers build than the MiniCPM-o inference runtime.
+numpy>=2.2,<3
+soundfile>=0.12.1,<1
+tqdm>=4.67,<5
+requests>=2.32,<3
+soxr>=0.5,<1
+scipy>=1.14,<2
+pandas>=2.2,<3
+qwen-asr==0.0.6
+PyYAML>=6.0.2,<7
+orjson>=3.10,<4
+rich>=13.9,<15

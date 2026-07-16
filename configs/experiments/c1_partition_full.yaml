@@ -1,0 +1,19 @@
+experiment_id: c1_partition_full
+description: c1 partition full
+group: C
+mode: distillation_validation
+parent: b1a_logit_kd
+teacher: t0_hr250_v4_full
+objectives:
+  ce: 1.0
+  logit_kd: 1.0
+  state: 1.0
+  innovation: 0.5
+  partition: 0.5
+components:
+  c1_partition:
+    enabled: true
+    state: true
+    innovation: true
+    partition: true
+    delta_ms: 500

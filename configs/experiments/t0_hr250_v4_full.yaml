@@ -1,0 +1,12 @@
+experiment_id: t0_hr250_v4_full
+description: t0 hr250 v4 full
+group: B
+mode: inference
+role: teacher
+stream:
+  audio_packet_ms: 250
+  decision_interval_ms: 250
+  video_fps: 4.0
+  full_visual_tokens: true
+  visual_token_budget: null
+components: {}

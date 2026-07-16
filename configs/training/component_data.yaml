@@ -1,0 +1,92 @@
+version: 2
+selection_seed: 42
+pool_root_env: TRAIN_DATASET_ROOT
+source_manifest_dir: manifests/external_training
+
+# Scientific rule:
+# - different component families may use task-appropriate datasets;
+# - every variant inside one family MUST use exactly the same pilot train, full train,
+#   dev manifests and the same cache hashes;
+# - pilot_train is a deterministic subset of full_train;
+# - model/variant selection uses only the external family dev manifest;
+# - OmniInteract-25 and OmniInteract-250 are never used for selection.
+families:
+  b1:
+    description: Vanilla teacher-student distillation across speech interaction and AV reasoning.
+    variants:
+      - b1a_logit_kd
+      - b1b_logit_hidden_kd
+    source_caps:
+      instructs2s: 200000
+      relays2s: 104478
+      omnivideo: 100000
+      futureomni: 7000
+      humdial: 8898
+    dev_count: 8000
+    pilot_train_count: 50000
+    selection_metric: validation.total
+    selection_mode: min
+
+  c1:
+    description: Same-prefix partition consistency with broad streaming and duplex coverage.
+    variants:
+      - c1_state
+      - c1_innovation
+      - c1_partition
+      - c1_partition_full
+    source_caps:
+      instructs2s: 200000
+      relays2s: 104478
+      omnivideo: 50000
+      futureomni: 7000
+      humdial: 8898
+    dev_count: 8000
+    pilot_train_count: 50000
+    selection_metric: validation.total
+    selection_mode: min
+
+  c2:
+    description: Balanced AV interaction distillation; real audio-video data only.
+    variants:
+      - c2_cross
+      - c2_prototype
+      - c2_uncertainty
+      - c2_balanced_av_full
+    source_caps:
+      omnivideo: 100000
+      futureomni: 7000
+    dev_count: 4000
+    pilot_train_count: 20000
+    selection_metric: validation.total
+    selection_mode: min
+
+  c5:
+    description: Compact latent planning on long/multiturn speech and AV reasoning.
+    variants:
+      - c5_slot_control
+      - c5_plan_kd
+    source_caps:
+      instructs2s: 150000
+      omnivideo: 100000
+      futureomni: 7000
+    dev_count: 6000
+    pilot_train_count: 30000
+    selection_metric: validation.total
+    selection_mode: min
+
+  c6:
+    description: Continuation preservation on externally annotated interruption/return samples.
+    variants:
+      - c6_slot_control
+      - c6_cont_kd
+    source_caps:
+      relays2s: 104478
+      humdial: 8898
+      instructs2s: 100000
+    dev_count: 5000
+    pilot_train_count: 10000
+    requires_continuation_mask: true
+    minimum_annotated_samples: 55000
+    recommended_annotated_samples: 100000
+    selection_metric: validation.total
+    selection_mode: min

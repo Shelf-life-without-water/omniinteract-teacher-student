@@ -1,0 +1,8 @@
+suite_id: smoke_mock
+protocol: configs/protocol.yaml
+paths: configs/paths.local.yaml
+backend_override: mock
+experiments:
+  - configs/experiments/baseline.yaml
+  - configs/experiments/c3_fixedk_k4.yaml
+  - configs/experiments/c4_visual.yaml
